@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Online Test - Set 1</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:Arial;background:#f2f2f2;text-align:center;}
+#box{width:1000px;margin:auto;background:white;padding:20px;border-radius:10px;}
+.option{display:block;margin:8px;text-align:left;font-size:16px;}
+button{padding:10px 20px;margin:10px;}
+canvas{max-width:700px;margin:20px auto;}
+</style>
+</head>
+
+<body>
+<div id="box">
+
+<h2>Set-1: Profit & Discount</h2>
+<p><b>Directions:</b> Study the graph carefully and answer the following questions.</p>
+
+<!-- CHART ABOVE QUESTIONS -->
+<canvas id="chart"></canvas>
+
+<!-- QUESTIONS FULL DISPLAY -->
+<form id="quizForm">
+
+<div class="q">
+<p><b>1.</b> If the cost price of article B and the article C are Rs. 2500 and Rs. 2400, respectively. Find the difference between the marked price of the article B and the marked price of the article C.</p>
+<label class="option"><input type="radio" name="q1" value="Rs.450"> Rs.450</label>
+<label class="option"><input type="radio" name="q1" value="Rs.430"> Rs.430</label>
+<label class="option"><input type="radio" name="q1" value="Rs.500"> Rs.500</label>
+<label class="option"><input type="radio" name="q1" value="Rs.650"> Rs.650</label>
+<label class="option"><input type="radio" name="q1" value="Rs.460"> Rs.460</label>
+</div>
+
+<div class="q">
+<p><b>2.</b> If the marked price of the article E is Rs. 4800 then find the cost price of the article E.</p>
+<label class="option"><input type="radio" name="q2" value="Rs.1500"> Rs.1500</label>
+<label class="option"><input type="radio" name="q2" value="Rs.1850"> Rs.1850</label>
+<label class="option"><input type="radio" name="q2" value="Rs.1800"> Rs.1800</label>
+<label class="option"><input type="radio" name="q2" value="Rs.1600"> Rs.1600</label>
+<label class="option"><input type="radio" name="q2" value="Rs.1750"> Rs.1750</label>
+</div>
+
+<div class="q">
+<p><b>3.</b> If the selling price of the article A and the article D are Rs. 3132 and Rs. 1700, respectively then the marked price of the article D is what percent of the marked price of the article A?</p>
+<label class="option"><input type="radio" name="q3" value="75%"> 75%</label>
+<label class="option"><input type="radio" name="q3" value="50%"> 50%</label>
+<label class="option"><input type="radio" name="q3" value="80%"> 80%</label>
+<label class="option"><input type="radio" name="q3" value="60%"> 60%</label>
+<label class="option"><input type="radio" name="q3" value="40%"> 40%</label>
+</div>
+
+<div class="q">
+<p><b>4.</b> The discount given in the article A has been reduced by 6.7% and also the marked price of the article has been reduced by Rs. 400. If initially, the cost price of article A is Rs. 2320, then find the difference between the discount given earlier and the discount given after reducing the marked price.</p>
+<label class="option"><input type="radio" name="q4" value="Rs.328"> Rs.328</label>
+<label class="option"><input type="radio" name="q4" value="Rs.356"> Rs.356</label>
+<label class="option"><input type="radio" name="q4" value="Rs.384"> Rs.384</label>
+<label class="option"><input type="radio" name="q4" value="Rs.320"> Rs.320</label>
+<label class="option"><input type="radio" name="q4" value="Rs.365"> Rs.365</label>
+</div>
+
+<div class="q">
+<p><b>5.</b> What will be the ratio of the cost price of the article E and the cost price of the article C if the selling price of the article C and the selling price of the article E is Rs. 2124 and Rs. 1848, respectively?</p>
+<label class="option"><input type="radio" name="q5" value="9:8"> 9 : 8</label>
+<label class="option"><input type="radio" name="q5" value="6:7"> 6 : 7</label>
+<label class="option"><input type="radio" name="q5" value="7:9"> 7 : 9</label>
+<label class="option"><input type="radio" name="q5" value="7:5"> 7 : 5</label>
+<label class="option"><input type="radio" name="q5" value="9:7"> 9 : 7</label>
+</div>
+
+<br>
+<button type="button" onclick="submitQuiz()">Submit</button>
+
+</form>
+
+</div>
+
+<script>
+
+// GRAPH DATA FROM IMAGE
+new Chart(document.getElementById("chart"),{
+type:"bar",
+data:{
+labels:["A","B","C","D","E"],
+datasets:[
+{label:"Profit %",data:[35,10.4,18,25,32]},
+{label:"Discount %",data:[21.7,20,5.6,15,56]}
+]
+}
+});
+
+// ANSWERS
+const answers={
+q1:"Rs.500",
+q2:"Rs.1800",
+q3:"60%",
+q4:"Rs.356",
+q5:"7:9"
+};
+
+function submitQuiz(){
+let score=0;
+for(let q in answers){
+let val=document.querySelector(`input[name=${q}]:checked`);
+if(val && val.value===answers[q]) score++;
+}
+document.body.innerHTML=`<h2>Test Submitted</h2><h3>Your Score: ${score}/5</h3>`;
+}
+
+</script>
+
+</body>
+</html>
